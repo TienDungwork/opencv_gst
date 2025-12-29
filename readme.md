@@ -1,8 +1,6 @@
-# Hướng dẫn Cài đặt OpenCV với GStreamer và CUDA trên Conda
+# OpenCV với GStreamer trên Conda
 
-## 1. Cài đặt GStreamer
-
-Chạy lệnh sau để cài đặt các thư viện GStreamer cần thiết:
+## 1. Cài đặt deps GStreamer
 
 ```bash
 sudo apt install -y \
@@ -22,8 +20,7 @@ sudo apt install -y \
 gst-inspect-1.0 nvcodec
 ```
 
-* **Thành công:** Nếu thấy các element `nvh264dec`, `nvh265dec`. -> **Tiếp tục bước 2.**
-* **Thất bại:** Nếu báo lỗi hoặc không thấy element, vui lòng kiểm tra lại driver GPU.
+* **ok:** Nếu thấy các element `nvh264dec`, `nvh265dec`. -> **Tiếp tục bước 2.**
 
 ---
 
@@ -63,9 +60,6 @@ git checkout 4.10.0
 ---
 
 ## 4. Cấu hình CMake
-
-**Lưu ý:** Đảm bảo bạn đã kích hoạt môi trường Conda (`conda activate yolo`) trước khi chạy.
-
 ```bash
 conda activate yolo
 cd ~/opencv_gst/opencv
@@ -77,9 +71,9 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
   -D OPENCV_EXTRA_MODULES_PATH=~/opencv_gst/opencv_contrib/modules \
   -D WITH_GSTREAMER=ON \
   -D WITH_FFMPEG=ON \
-  -D WITH_CUDA=ON \
+  -D WITH_CUDA=OFF \
   -D CUDA_ARCH_BIN="8.6" \
-  -D OPENCV_DNN_CUDA=ON \
+  -D OPENCV_DNN_CUDA=OFF \
   -D BUILD_opencv_python3=ON \
   -D PYTHON3_EXECUTABLE="$CONDA_PREFIX/bin/python" \
   -D OPENCV_PYTHON3_INSTALL_PATH="$CONDA_PREFIX/lib/python3.10/site-packages" \
@@ -92,9 +86,6 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
 ---
 
 ## 5. Build và Install
-
-Quá trình này có thể mất thời gian tùy thuộc vào cấu hình máy.
-
 ```bash
 cmake --build . -j"$(nproc)"
 cmake --install .
@@ -102,10 +93,7 @@ cmake --install .
 
 ---
 
-## 6. Kiểm tra (Test)
-
-Chạy đoạn script Python sau để xác nhận OpenCV đã nhận đúng version và build info:
-
+## 6. Test
 ```python
 import cv2
 
